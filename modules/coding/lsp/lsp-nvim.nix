@@ -190,8 +190,11 @@ in
 
           rust_analyzer = {
             enable = mkDefault true;
-            installCargo = mkDefault true;
-            installRustc = mkDefault true;
+            # Use rust-analyzer, cargo and rustc from the project's dev shell, so the
+            # editor builds with the same toolchain and doesn't invalidate `target/`
+            package = mkDefault null;
+            installCargo = mkDefault false;
+            installRustc = mkDefault false;
             settings = {
               checkOnSave = mkDefault true;
               check = {
